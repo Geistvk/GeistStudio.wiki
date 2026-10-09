@@ -361,14 +361,22 @@ Supported Attributes: <br>
 | `x`       | Set `X` Position of the Window |
 | `y`       | Set `Y` Position of the Window |
 | `show`    | Display the Window | 
+| `add`     | Add Elements to this Window |
+| `name`    | Change the Name of the Window shown in the Taskbar |
+| `text`    | Change the text of the window shown in the Menu bar|
+| `onClick` | Add a function to be executed when clicked on the Window |
 
 ### Example
 ```javascript
 let win = new Window("WindowTitle");
+win.name = "TestWin";
+win.text = "App Window";
 win.width = 500;
 win.height = 300;
 win.x = 200;
 win.y = 300;
+win.add = testBtn; // let testBtn = new Button();
+win.onClick = testFunc(); // needs to be defined first
 win.show = "true";
 ```
 
