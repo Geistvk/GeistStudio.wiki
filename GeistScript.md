@@ -22,6 +22,7 @@ GeistScript provides core programming features that allow you to write structure
 | [`Short form arithmetic assignments`](#short-form-arithmetic-assignments) | `+=`, `-=`, `*=`, `/=`, `%=` |
 | [`Classes`](#class-statement) | `Class` Statement | 
 | [`Windows`](#windows) | `Window` Objects |
+| [`Other Objects`](#other-objects) | `Label`, `Textbox`, `Button` Objects |
 
 ---
 
@@ -351,20 +352,19 @@ classVar.doSmth();                 // Runs the doSmth() Function
 
 ## Windows 
 ### Overview
-Used to create a Gui <br>
 Supported Attributes: <br>
 
-| Attribute | Description | 
-|:---------:|:-----------:|
-| `width`   | Set `Width` of the Window  |
-| `height`  | Set `Height` of the Window |
-| `x`       | Set `X` Position of the Window |
-| `y`       | Set `Y` Position of the Window |
-| `show`    | Display the Window | 
-| `add`     | Add Elements to this Window |
-| `name`    | Change the Name of the Window shown in the Taskbar |
-| `text`    | Change the text of the window shown in the Menu bar|
-| `onClick` | Add a function to be executed when clicked on the Window |
+| Attribute | Description                                              | Default Value                        |
+|:---------:|:--------------------------------------------------------:|:------------------------------------:|
+| `width`   | Set `Width` of the Window                                | 800px                                |
+| `height`  | Set `Height` of the Window                               | 500px                                |
+| `x`       | Set `X` Position of the Window                           | Center of the Screen on the x Achsis |
+| `y`       | Set `Y` Position of the Window                           | Center of the Screen on the y Achsis |
+| `show`    | Display the Window                                       | false                                |
+| `add`     | Add Elements to this Window                              | None                                 |
+| `name`    | Change the Name of the Window shown in the Taskbar       | Name of the Objects variable         |
+| `text`    | Change the text of the window shown in the Menu bar      | The Objects Name                     |
+| `onClick` | Add a function to be executed when clicked on the Window | None                                 |
 
 ### Example
 ```javascript
@@ -383,3 +383,56 @@ win.show = "true";
 > [!NOTE]
 > Width, Height, X and Y can only be Numbers <br>
 > Show can only be a Boolean in a String Format (`"true"`)
+
+## Other Objects
+### Overview 
+
+Supported Attributes: <br>
+| Attribute | Description                                              | Default Value                        |
+|:---------:|:--------------------------------------------------------:|:------------------------------------:|
+| `width`   | Set `Width` of the Object                                | Length of the Text                   |
+| `height`  | Set `Height` of the Object                               | Font Height                          |
+| `x`       | Set `X` Position of the Object                           | Center of the Window on the x Achsis |
+| `y`       | Set `Y` Position of the Object                           | Center of the Window on the y Achsis |
+| `show`    | Display the Object                                       | false                                |
+| `add`     | Add Elements to this Object                              | None                                 |
+| `name`    | Change the Name of the Object                            | Name of the Objects variable         |
+| `text`    | Change the text of the Object                            | The Objects Name                     |
+| `onClick` | Add a function to be executed when clicked on the Object | None                                 |
+| `padding` | Set the Objects padding                                  | 10                                   | 
+
+<br>
+Supported Geist Objects: <br> 
+
+| Object  | Description                | 
+|:-------:|:--------------------------:|
+| Label   | Simple Text                |
+| Button  | Button with Default styles |
+| Textbox | Textbox with simple styles |
+
+### Example 
+```javascript
+const testLabel = new Label("Simple Label");
+testLabel.text = "Hello World";
+testLabel.x = 100;
+testLabel.y = 200;
+win.add = testLabel;
+
+let numClicks = 0;
+function testFunc(btn) {
+     numClicks++;
+     btn.text = "Clicks: " + numClicks;
+}
+
+const testButton = new Button("Test Button");
+testButton.text = "Click Me";
+testButton.padding = 50;
+testButton.onClick = testFunc(testButton);
+win.add = testButton;
+
+const testTextBox = new TextBox("TextBox");
+testTextBox.text = "Preset Text";
+testTextBox.x = 100;
+testTextBox.height = 100;
+win.add = testTextBox;
+```
