@@ -382,7 +382,8 @@ win.show = "true";
 
 > [!NOTE]
 > Width, Height, X and Y can only be Numbers <br>
-> Show can only be a Boolean in a String Format (`"true"`)
+> Show can only be a Boolean in a String Format (`"true"`) <br>
+> Panels behave the same way as windows, but you don't need to manually show them
 
 ## Other Objects
 ### Overview 
@@ -409,6 +410,7 @@ Supported Geist Objects: <br>
 | Label   | Simple Text                |
 | Button  | Button with Default styles |
 | Textbox | Textbox with simple styles |
+| Panel   | Empty Box that can have content |
 
 ### Example 
 ```javascript
